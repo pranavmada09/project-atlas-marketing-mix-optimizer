@@ -1,0 +1,42 @@
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Vercel
+.vercel/
+
+# Editor, OS, and local tooling
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.agents/
+.ai/
+
+# Generated local outputs
+backend/charts/
+backend/reports/
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Preserved legacy reference applications (not active runtime code)
+atlas_source/
+frontend_old/
+

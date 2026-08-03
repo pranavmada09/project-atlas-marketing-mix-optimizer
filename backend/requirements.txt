@@ -1,0 +1,7 @@
+fastapi==0.139.2
+pydantic==2.13.4
+uvicorn==0.51.0
+pandas==3.0.3
+numpy==2.5.1
+openpyxl==3.1.5
+matplotlib==3.11.1
