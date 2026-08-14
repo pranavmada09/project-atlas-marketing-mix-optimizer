@@ -140,6 +140,6 @@ ATLAS outputs are modeled estimates based on attributed historical performance. 
 
 ## Links
 
-- Live application: _Add after deployment_
-- GitHub repository: _Add after repository creation_
-- Loom walkthrough: _Add after recording_
+- Live application: https://project-atlas-marketing-mix-optimiz.vercel.app/
+- GitHub repository: https://github.com/pranavmada09/project-atlas-marketing-mix-optimizer.git
+- Loom walkthrough: https://www.loom.com/share/8c2d9024d6bc4321bfd0e785504f7469
