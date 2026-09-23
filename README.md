@@ -1,53 +1,270 @@
 # Project ATLAS
 
-## Overview
+**An evidence-driven marketing decision system that helps teams allocate a fixed monthly budget across channels using historical performance, business constraints, scenario testing, and structured recommendations.**
 
-Project ATLAS is a marketing mix optimizer for allocating a ₹50L monthly budget across 10 marketing channels. It combines a Python analytics service with a six-workspace executive application so leaders can inspect evidence, compare strategies, change allocations, and export a decision brief.
+Built on **10,950 channel-day records across 3 years and 10 marketing channels**, ATLAS turns raw performance data into an interactive planning workflow where users can inspect evidence, compare strategies, modify allocations, test constraints, and export a decision brief.
 
-## Problem
+- **Live Application:** https://project-atlas-marketing-mix-optimiz.vercel.app/
+- **Source Code:** https://github.com/pranavmada09/project-atlas-marketing-mix-optimizer
+- **Product Walkthrough:** https://www.loom.com/share/8c2d9024d6bc4321bfd0e785504f7469
 
-The Mosaic Fellowship challenge asks how a CMO should allocate a fixed marketing budget when channel economics, historical support, uncertainty, and operating constraints differ. ATLAS turns three years of daily channel performance into a traceable planning decision without presenting modeled outcomes as guarantees.
+---
+
+## The Problem
+
+Marketing teams may have large amounts of channel performance data but still face a harder question:
+
+**How should a fixed marketing budget actually be allocated when channel efficiency, historical support, uncertainty, and operating constraints differ?**
+
+Project ATLAS addresses this problem using three years of daily marketing performance data.
+
+Instead of producing a single unexplained recommendation, ATLAS lets decision-makers inspect the evidence, compare alternatives, test business constraints, modify allocations, and understand the trade-offs behind a recommended plan.
+
+The project originated from the **Mosaic Wellness Fellowship marketing mix challenge** and evolved into a deployed full-stack decision-support application.
+
+---
 
 ## What ATLAS Does
 
-- Discovers persistent cross-channel, temporal, and spend-regime patterns.
-- Produces a full-channel ATLAS Recommended Mix and retains baseline and pure-efficiency benchmarks.
-- Evaluates user-edited ₹50L allocations through the backend scenario engine.
-- Compares plan outcomes, allocation movements, support, and historical-model ranges.
-- Links recommendations to evidence and validation records.
-- Generates an Excel executive briefing from current backend intelligence.
+- Analyses persistent **cross-channel, temporal, and spend-regime performance patterns**.
+- Generates a full-channel **ATLAS Recommended Mix** while retaining baseline and pure-efficiency benchmarks for comparison.
+- Lets users edit and rebalance a **₹50 lakh monthly marketing allocation**.
+- Applies business constraints while evaluating alternative budget plans.
+- Evaluates user-created plans through the backend scenario engine.
+- Compares modeled outcomes, allocation movements, historical support, and model ranges.
+- Links recommendations back to supporting evidence and validation checks.
+- Generates a leadership-ready **Executive Brief and Excel export**.
 
-## Product Workspaces
+---
 
-1. **Executive Answer** — summarizes the decision, modeled outcome, allocation movement, and evidence trail.
-2. **Discovery Studio** — explains the analytical findings that materially affect allocation.
-3. **Budget Lab** — lets the CMO edit, balance, constrain, and simulate the ₹50L allocation.
-4. **Scenario Lab** — compares Baseline Mix, ATLAS Recommended Mix, and a valid custom plan.
-5. **Why Trust ATLAS?** — exposes evidence, validation, limitations, and business checks.
-6. **Executive Brief** — turns the selected plan into a leadership-ready brief and Excel export.
+## What I Built & Owned
 
-## Architecture
+I took ATLAS from an open-ended business problem to a deployed full-stack decision-support product.
 
-- **Frontend:** React, TypeScript, Vite, React Router, TanStack Query, and Axios in `frontend/`.
-- **Backend:** Python and FastAPI in `backend/`; the ASGI application is `backend/app.py` and the application object is `app`.
-- **API relationship:** the frontend uses one `VITE_API_BASE_URL` value and calls authoritative FastAPI `/api/...` routes. React performs presentation and allocation-management logic but does not calculate modeled business outcomes.
-- **Runtime data:** `data/marketing_data.xlsx` is loaded through a path derived from the backend module location. Analytics are cached once per backend process.
+My work included:
 
-The recommended production architecture is a Vercel-hosted static frontend plus a separately hosted, persistent Python backend. This avoids rebuilding the process-level analytics cache on serverless cold starts and keeps report generation on a suitable Python service.
+- Framing the marketing budget-allocation problem and translating it into a structured product workflow.
+- Working with **10,950 historical channel-day records** across 10 marketing channels.
+- Analysing channel efficiency, acquisition metrics, spend behaviour, temporal patterns, and performance variation.
+- Designing the recommendation, constraint, and scenario-comparison workflows.
+- Designing the user journey across six decision workspaces.
+- Building and connecting the frontend and Python backend through APIs.
+- Implementing interactive budget editing, scenario comparison, and decision-support workflows.
+- Deploying the frontend and backend as a working web application.
+- Building a workflow that makes analytical evidence and limitations visible instead of presenting modeled outputs as guaranteed outcomes.
 
-## Data Context
+---
 
-- Historical period: 1 January 2023 through 30 December 2025.
-- Grain: one channel-day row.
-- Records: 10,950 channel-day records.
-- Channels: 10.
-- Runtime source: `data/marketing_data.xlsx`.
+## AI-Assisted Build Process
+
+AI tools were used as development collaborators during the build of ATLAS to accelerate research, implementation, debugging, and iteration.
+
+I used AI assistance to:
+
+- Explore implementation approaches.
+- Debug frontend and backend issues.
+- Review and refine application logic.
+- Think through product flows and edge cases.
+- Accelerate development and deployment iterations.
+- Improve the clarity of analytical and product outputs.
+
+I remained responsible for defining the business problem, validating analytical outputs, making product decisions, testing application behaviour, and deploying the final system.
+
+ATLAS itself is primarily an **analytics and decision-support product rather than an LLM wrapper**. AI was used as part of the build workflow rather than added superficially to the final product.
+
+---
+
+## Product Experience
+
+ATLAS is organised into six connected workspaces:
+
+1. **Executive Answer**  
+   Summarises the recommended decision, modeled outcome, allocation movement, and supporting evidence.
+
+2. **Discovery Studio**  
+   Surfaces analytical findings that materially affect the budget-allocation decision.
+
+3. **Budget Lab**  
+   Lets users edit, balance, constrain, and simulate the ₹50 lakh monthly allocation.
+
+4. **Scenario Lab**  
+   Compares the **Baseline Mix**, **ATLAS Recommended Mix**, and a valid custom allocation.
+
+5. **Why Trust ATLAS?**  
+   Exposes evidence, validation checks, analytical limitations, and business assumptions.
+
+6. **Executive Brief**  
+   Converts the selected plan into a leadership-ready summary and Excel export.
+
+---
+
+## How ATLAS Makes a Decision
+
+The high-level decision flow is:
+
+**Historical Data → Pattern Discovery → Channel Evaluation → Business Constraints → Recommended Allocation → Scenario Comparison → Evidence & Validation → Executive Recommendation**
+
+ATLAS does not simply rank channels using one metric such as ROAS.
+
+It analyses multiple performance signals and historical patterns, combines them with business constraints, and allows users to compare the recommended allocation with baseline and custom scenarios.
+
+The goal is not only to answer **"What should the allocation be?"**, but also:
+
+- Why should the allocation change?
+- Which channels gain or lose budget?
+- What historical evidence supports the recommendation?
+- What happens when business constraints are changed?
+- How does a custom plan compare with the recommended plan?
+- What limitations should leadership consider before execution?
+
+---
+
+## System Architecture
+
+### Frontend
+
+Built with:
+
+- React
+- TypeScript
+- Vite
+- React Router
+- TanStack Query
+- Axios
+
+Frontend source is located in:
+
+```text
+frontend/
+```
+
+The React application handles presentation, user interactions, allocation editing, and scenario workflow management.
+
+It does **not** calculate authoritative modeled business outcomes.
+
+---
+
+### Backend
+
+Built with:
+
+- Python
+- FastAPI
+
+Backend source is located in:
+
+```text
+backend/
+```
+
+The ASGI application is:
+
+```text
+backend/app.py
+```
+
+and the application object is:
+
+```text
+app
+```
+
+The backend contains the analytical and scenario logic used by the product.
+
+---
+
+### API Relationship
+
+The frontend uses:
+
+```text
+VITE_API_BASE_URL
+```
+
+to communicate with authoritative FastAPI:
+
+```text
+/api/...
+```
+
+routes.
+
+The frontend manages the user experience and allocation workflow, while the backend remains the authoritative source for modeled analytical outcomes.
+
+---
+
+### Runtime Data
+
+The application loads:
+
+```text
+data/marketing_data.xlsx
+```
+
+through a path derived from the backend module location.
+
+Analytics are cached once per backend process.
+
+---
+
+### Production Architecture
+
+The production setup uses:
+
+**Vercel-hosted React frontend → FastAPI backend → analytics/scenario engine → marketing dataset**
+
+The frontend is deployed separately from the persistent Python backend.
+
+This avoids rebuilding the process-level analytics cache on serverless frontend cold starts and keeps analytical processing and report generation on an appropriate Python service.
+
+---
+
+## Data & Decision Context
+
+- **Historical period:** 1 January 2023 – 30 December 2025
+- **Records:** 10,950 channel-day records
+- **Channels:** 10
+- **Granularity:** One row per channel per day
+- **Monthly planning budget:** ₹50 lakh
+- **Runtime source:** `data/marketing_data.xlsx`
+
+The analysis uses marketing and customer-acquisition performance measures including:
+
+- ROAS
+- CTR
+- CPC
+- CPA
+- CAC
+- Conversion Rate
+
+The dataset is used to identify channel-level performance patterns, efficiency differences, temporal behaviour, and evidence relevant to marketing budget allocation.
+
+---
+
+## Trust, Validation & Limitations
+
+ATLAS intentionally exposes uncertainty and limitations instead of presenting modeled recommendations as guaranteed business outcomes.
+
+Key considerations:
+
+- ATLAS outputs are **modeled estimates based on attributed historical performance**.
+- Historical-model ranges are not guaranteed future outcomes.
+- Attributed revenue is not equivalent to profit.
+- Historical association does not prove incremental or causal impact.
+- Channel capacity may affect the feasibility of recommended allocations.
+- Contractual commitments may restrict budget movement.
+- Contribution margin may change the economic attractiveness of a channel.
+- Additional operating constraints should be provided by leadership before execution.
+
+The **Why Trust ATLAS?** workspace makes evidence, validation, limitations, and business checks visible to the decision-maker.
+
+---
 
 ## Run Locally
 
 Open terminals from the repository root.
 
-Backend terminal:
+### Backend
 
 ```powershell
 cd backend
@@ -62,7 +279,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 ```
 
-Frontend development terminal:
+### Frontend Development
 
 ```powershell
 cd frontend
@@ -70,7 +287,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Frontend production build and preview:
+### Frontend Production Build and Preview
 
 ```powershell
 cd frontend
@@ -78,10 +295,12 @@ npm.cmd run build
 npm.cmd run preview -- --host localhost --port 4173
 ```
 
-Local URLs:
+### Local URLs
 
 - Frontend preview: `http://localhost:4173`
 - Backend health: `http://127.0.0.1:8000/health`
+
+---
 
 ## Environment Variables
 
@@ -93,7 +312,9 @@ Local URLs:
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
-Set it to the deployed backend origin in Vercel Preview and Production environments.
+For Vercel Preview and Production environments, set this to the deployed backend origin.
+
+---
 
 ### Backend
 
@@ -103,43 +324,75 @@ Set it to the deployed backend origin in Vercel Preview and Production environme
 ATLAS_CORS_ORIGINS=https://your-atlas-project.vercel.app
 ```
 
-Local Vite development and preview origins are already explicitly allowed. Wildcard production CORS is not enabled.
+Local Vite development and preview origins are already explicitly allowed.
+
+Wildcard production CORS is not enabled.
+
+---
 
 ## Deployment
 
 ### Frontend — Vercel
 
-- Repository root in Vercel: `frontend`
-- Framework preset: Vite
-- Install command: `npm ci`
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `VITE_API_BASE_URL=https://<deployed-fastapi-origin>`
+Configuration:
 
-`frontend/vercel.json` preserves direct refreshes for all client-side routes.
+- **Repository root:** `frontend`
+- **Framework preset:** Vite
+- **Install command:** `npm ci`
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
 
-### Backend — separate Python service
+Environment variable:
 
-Deploy from the repository root so the service bundle contains both `backend/` and `data/`. Install with:
+```text
+VITE_API_BASE_URL=https://<deployed-fastapi-origin>
+```
+
+`frontend/vercel.json` preserves direct refreshes for client-side routes.
+
+---
+
+### Backend — Python Service
+
+Deploy from the repository root so the service bundle contains both:
+
+```text
+backend/
+data/
+```
+
+Install dependencies using:
 
 ```text
 pip install -r backend/requirements.txt
 ```
 
-Then start the service with:
+Start the service using:
 
 ```text
 cd backend && uvicorn app:app --host 0.0.0.0 --port <platform PORT>
 ```
 
-Set `ATLAS_CORS_ORIGINS` to the final Vercel origin. The host must preserve the repository layout because the backend resolves `../data/marketing_data.xlsx` relative to its own module.
+Set:
 
-## Analytical Limitations
+```text
+ATLAS_CORS_ORIGINS
+```
 
-ATLAS outputs are modeled estimates based on attributed historical performance. Historical-model ranges are not guaranteed outcomes. Attributed revenue is not profit and does not prove incremental or causal impact. Channel capacity, contractual commitments, contribution margin, and other operating constraints must be supplied by leadership before execution.
+to the final Vercel frontend origin.
 
-## Links
+The host must preserve the repository layout because the backend resolves:
 
-- Live application: https://project-atlas-marketing-mix-optimiz.vercel.app/
-- GitHub repository: https://github.com/pranavmada09/project-atlas-marketing-mix-optimizer.git
-- Loom walkthrough: https://www.loom.com/share/8c2d9024d6bc4321bfd0e785504f7469
+```text
+../data/marketing_data.xlsx
+```
+
+relative to its own module.
+
+---
+
+## Demo & Links
+
+- **Live Application:** https://project-atlas-marketing-mix-optimiz.vercel.app/
+- **GitHub Repository:** https://github.com/pranavmada09/project-atlas-marketing-mix-optimizer
+- **Loom Walkthrough:** https://www.loom.com/share/8c2d9024d6bc4321bfd0e785504f7469
